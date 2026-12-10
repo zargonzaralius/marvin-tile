@@ -114,7 +114,16 @@
   .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
   .ba .before{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
   .ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--bone);transform:translateX(-1px);pointer-events:none;box-shadow:0 0 18px rgba(0,0,0,.35)}
-  .ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:54px;height:54px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(18,16,14,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3EEE6' stroke-width='1.6'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;border:1px solid rgba(243,238,230,.85);backdrop-filter:blur(6px)}
+  .ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;background:var(--brass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312100E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/26px no-repeat;border:2px solid var(--bone);box-shadow:0 6px 24px rgba(0,0,0,.45);transition:transform .3s var(--ease)}
+  .ba .handle::before{content:"";position:absolute;top:50%;left:50%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--brass-light);animation:pulse 1.8s ease-out infinite}
+  .ba.touched .handle::before{animation:none;opacity:0}
+  .ba:hover .handle::after,.ba.dragging .handle::after{transform:translate(-50%,-50%) scale(1.1)}
+  @keyframes pulse{0%{transform:translate(-50%,-50%) scale(1);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.9);opacity:0}}
+  .ba .drag-pill{position:absolute;left:var(--pos,50%);top:calc(50% + 48px);transform:translateX(-50%);background:rgba(18,16,14,.75);backdrop-filter:blur(6px);color:var(--bone);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;padding:7px 12px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+  .ba.touched .drag-pill{opacity:0}
+  .ba-callout{display:flex;align-items:center;justify-content:center;gap:14px;margin:-30px auto 44px;padding:16px 26px;border:1px solid rgba(184,146,90,.45);background:rgba(184,146,90,.08);color:var(--bone);font-size:.95rem;width:fit-content;max-width:100%;text-align:center}
+  .ba-callout svg{width:34px;height:34px;flex:none;color:var(--brass-light);animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
   .ba .lbl{position:absolute;top:18px;font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;padding:7px 12px;background:rgba(18,16,14,.6);backdrop-filter:blur(6px);pointer-events:none}
   .ba .lbl.b{left:18px}.ba .lbl.a{right:18px;color:var(--brass-light)}
   .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
@@ -343,15 +352,16 @@
         <span class="eyebrow reveal">Before &amp; After</span>
         <h2 class="reveal d1">From bare walls <em>to finished.</em></h2>
       </div>
-      <p class="reveal d2">Drag the handle across each photo to see where the project started and how it turned out. Every photo is a real job, finished by Marvin.</p>
+      <p class="reveal d2">Grab the gold arrows on each photo and slide them to see where the project started and how it turned out. Every photo is a real job, finished by Marvin.</p>
     </div>
 
+    <div class="ba-callout reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg><span><b>Drag the gold arrows</b> left and right on any photo to reveal the before &amp; after.</span></div>
     <div class="ba-grid">
       <div class="ba-card reveal">
         <div class="ba" style="--pos:50%">
           <img src="img/master-after.jpg" alt="Finished master bathroom with marble tile, chandelier and freestanding tub" loading="lazy">
           <img class="before" src="img/master-before.jpg" alt="Master bathroom before tile, with bare subfloor" loading="lazy">
-          <div class="handle"></div><span class="lbl b">Before</span><span class="lbl a">After</span>
+          <div class="handle"></div><span class="drag-pill">Drag</span><span class="lbl b">Before</span><span class="lbl a">After</span>
           <input type="range" min="0" max="100" value="50" aria-label="Before and after slider: master suite">
         </div>
         <div class="ba-meta"><h3>The Master Suite</h3><span>Residential · Utah</span></div>
@@ -360,7 +370,7 @@
         <div class="ba" style="--pos:50%">
           <img src="img/shower-after.jpg" alt="Finished walk-in shower with large-format marble-look tile" loading="lazy">
           <img class="before" src="img/shower-before.jpg" alt="Shower area before tile with backer board installed" loading="lazy">
-          <div class="handle"></div><span class="lbl b">Before</span><span class="lbl a">After</span>
+          <div class="handle"></div><span class="drag-pill">Drag</span><span class="lbl b">Before</span><span class="lbl a">After</span>
           <input type="range" min="0" max="100" value="50" aria-label="Before and after slider: walk-in shower">
         </div>
         <div class="ba-meta"><h3>Walk-in Shower</h3><span>Residential · Utah</span></div>
@@ -369,7 +379,7 @@
         <div class="ba" style="--pos:50%">
           <img src="img/step-after.jpg" alt="Finished tiled step entry into bathroom" loading="lazy">
           <img class="before" src="img/step-before.jpg" alt="Step entry framed before tile" loading="lazy">
-          <div class="handle"></div><span class="lbl b">Before</span><span class="lbl a">After</span>
+          <div class="handle"></div><span class="drag-pill">Drag</span><span class="lbl b">Before</span><span class="lbl a">After</span>
           <input type="range" min="0" max="100" value="50" aria-label="Before and after slider: tiled step entry">
         </div>
         <div class="ba-meta"><h3>Tiled Step Entry</h3><span>Residential · Utah</span></div>
@@ -378,7 +388,7 @@
         <div class="ba" style="--pos:50%">
           <img src="img/beach-shower-after.jpg" alt="Modern bathroom with charcoal and wood-look tile shower and freestanding tub" loading="lazy">
           <img class="before" src="img/beach-shower-before.jpg" alt="Dated mosaic tile tub and shower before remodel" loading="lazy">
-          <div class="handle"></div><span class="lbl b">Before</span><span class="lbl a">After</span>
+          <div class="handle"></div><span class="drag-pill">Drag</span><span class="lbl b">Before</span><span class="lbl a">After</span>
           <input type="range" min="0" max="100" value="50" aria-label="Before and after slider: beach estate shower">
         </div>
         <div class="ba-meta"><h3>Beach Estate Shower &amp; Tub</h3><span>Residential · Hauʻula, HI</span></div>
@@ -387,13 +397,13 @@
         <div class="ba" style="--pos:50%">
           <img src="img/beach-vanity-after.jpg" alt="Updated vanity area with charcoal tile wall and quartz counters" loading="lazy">
           <img class="before" src="img/beach-vanity-before.jpg" alt="Vanity area before remodel" loading="lazy">
-          <div class="handle"></div><span class="lbl b">Before</span><span class="lbl a">After</span>
+          <div class="handle"></div><span class="drag-pill">Drag</span><span class="lbl b">Before</span><span class="lbl a">After</span>
           <input type="range" min="0" max="100" value="50" aria-label="Before and after slider: beach estate vanity">
         </div>
         <div class="ba-meta"><h3>Beach Estate Vanity Wall</h3><span>Residential · Hauʻula, HI</span></div>
       </div>
     </div>
-    <p class="ba-hint">← Drag to compare →</p>
+    <p class="ba-hint">← Drag the arrows to compare →</p>
   </div>
 </section>
 
@@ -586,9 +596,28 @@
       const v = Math.max(0, Math.min(100, x / r.width * 100));
       input.value = v; set(v);
     };
-    ba.addEventListener('pointerdown', e => { dragging = true; fromEvent(e); });
+    const touch = () => ba.classList.add('touched');
+    input.addEventListener('input', touch);
+    ba.addEventListener('pointerdown', e => { dragging = true; touch(); ba.classList.add('dragging'); fromEvent(e); });
     window.addEventListener('pointermove', e => { if (dragging) fromEvent(e); });
-    window.addEventListener('pointerup', () => dragging = false);
+    window.addEventListener('pointerup', () => { dragging = false; ba.classList.remove('dragging'); });
+
+    // When a slider first scrolls into view, sweep it once to show it moves.
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sweep = () => {
+      if (reduce || ba.classList.contains('touched')) return;
+      const keys = [50, 22, 78, 50], dur = 2200, t0 = performance.now();
+      const step = now => {
+        if (ba.classList.contains('touched')) return;
+        const t = Math.min(1, (now - t0) / dur), seg = t * (keys.length - 1), i = Math.min(keys.length - 2, Math.floor(seg)), f = seg - i;
+        const e = f < .5 ? 2*f*f : 1 - Math.pow(-2*f + 2, 2) / 2;
+        const v = keys[i] + (keys[i+1] - keys[i]) * e; input.value = v; set(v);
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const sio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { setTimeout(sweep, 500); sio.disconnect(); } }), {threshold:.6});
+    sio.observe(ba);
   });
 
   // Lightbox
