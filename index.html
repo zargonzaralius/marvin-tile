@@ -379,6 +379,24 @@
     .nav-links.open ~ * {}
     body.menu-open{overflow:hidden}
   }
+
+  /* Hero legibility */
+  .hero-bg::after{background:
+      linear-gradient(90deg,rgba(14,12,10,.96) 0%,rgba(14,12,10,.88) 38%,rgba(14,12,10,.55) 62%,rgba(14,12,10,.25) 100%),
+      linear-gradient(0deg,rgba(14,12,10,.95) 0%,rgba(14,12,10,0) 45%),
+      linear-gradient(180deg,rgba(14,12,10,.6) 0%,rgba(14,12,10,0) 22%)}
+  .hero h1{text-shadow:0 2px 24px rgba(0,0,0,.55)}
+  .hero .eyebrow{color:var(--brass-light);text-shadow:0 1px 10px rgba(0,0,0,.8);font-weight:600}
+  .hero p.lead{color:#EAE3D8;font-weight:400;font-size:1.12rem;text-shadow:0 1px 14px rgba(0,0,0,.75)}
+  .hero .stat span{color:#B9B0A4}
+  .hero .btn.ghost{background:rgba(14,12,10,.45);backdrop-filter:blur(4px)}
+  .nav-links a{color:#D4CCC1}
+  @media (max-width:760px){
+    .hero-bg img{object-position:82% 55%}
+    .hero-bg::after{background:
+      linear-gradient(180deg,rgba(14,12,10,.78) 0%,rgba(14,12,10,.80) 45%,rgba(14,12,10,.9) 75%,rgba(14,12,10,.97) 100%)}
+    .hero p.lead{font-size:1.04rem}
+  }
 </style>
 </head>
 <body>
