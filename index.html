@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12100E">
 <title>Marvin Aguilar Tile — Custom Tile Installation in Utah &amp; Idaho</title>
 <meta name="claude:search" content="A high-end portfolio website for a tile installer. Visitors drag before-and-after sliders, browse a photo gallery of finished bathrooms and commercial restrooms, read client testimonials and request an estimate through a contact form. Dark charcoal and brass styling with an elegant serif, like a luxury contractor or interior design studio site.">
 <meta name="description" content="Marvin Aguilar has set tile for over 10 years in homes, schools, restaurants and offices across Utah and Idaho. See the before and afters and request an estimate.">
@@ -358,6 +359,26 @@
     .com-imgs img:nth-child(2){transform:translateY(24px)}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+  /* Mobile polish */
+  .menu-btn{width:44px;height:44px;display:none;align-items:center;justify-content:center;margin-right:-8px}
+  .menu-btn .ic-close{display:none}
+  .menu-btn.open .ic-open{display:none}.menu-btn.open .ic-close{display:block}
+  @media (max-width:760px){
+    .menu-btn{display:inline-flex}
+    .lang button{min-width:40px;min-height:36px}
+    .quote .who{flex-wrap:wrap;row-gap:10px}
+    .quote .who>div:nth-child(2){flex:1;min-width:0}
+    .quote .stars{margin-left:64px;flex-basis:100%;order:3}
+    .quote .see,.condo-copy .see{display:inline-block;padding:10px 0}
+    .lang-note>i:first-child{display:none}
+    .lang-note{font-size:.7rem}
+    .foot{flex-direction:column;align-items:flex-start;gap:22px}
+    .foot-links{flex-wrap:wrap;gap:14px 24px}
+    .foot-links a{padding:6px 0}
+    .nav-links.open ~ * {}
+    body.menu-open{overflow:hidden}
+  }
 </style>
 </head>
 <body>
@@ -368,7 +389,7 @@
     <div class="nav-tools" style="display:flex;align-items:center;gap:18px;margin-left:auto">
     <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      <svg class="ic-open" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="ic-close" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
     </div>
     <div class="nav-links" id="navLinks">
@@ -391,7 +412,7 @@
       <a href="#contact" class="btn">Start Your Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="#transformations" class="btn ghost">See the Transformations</a>
     </div>
-    <div class="lang-note reveal d3" data-noi18n>✦ <span>We speak <b>English</b> &amp; <b>Spanish</b></span><i class="sep">·</i><span>Hablamos <b>Español</b> e <b>Inglés</b></span></div>
+    <div class="lang-note reveal d3" data-noi18n><i style="font-style:normal">✦</i> <span>We speak <b>English</b> &amp; <b>Spanish</b></span><i class="sep">·</i><span>Hablamos <b>Español</b> e <b>Inglés</b></span></div>
     <div class="stats reveal d3">
       <div class="stat"><b>10+</b><span>Years setting tile</span></div>
       <div class="stat"><b>2</b><span>States · Utah &amp; Idaho</span></div>
@@ -713,8 +734,10 @@
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
   const links = document.getElementById('navLinks');
-  document.getElementById('menuBtn').addEventListener('click', () => links.classList.toggle('open'));
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+  const menuBtn = document.getElementById('menuBtn');
+  const setMenu = open => { links.classList.toggle('open', open); menuBtn.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); document.body.classList.toggle('menu-open', open); };
+  menuBtn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   // Reveal
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
