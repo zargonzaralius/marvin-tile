@@ -256,6 +256,33 @@
   .step:hover{background:linear-gradient(180deg,rgba(184,146,90,.08),transparent)}
   .hero-bg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(700px 500px at 20% 60%,rgba(184,146,90,.18),transparent 70%)}
 
+
+  /* Featured project: Danny's condo */
+  #condo{background:linear-gradient(180deg,#EDE5D7 0%,#F3EEE6 100%);color:var(--text-dark)}
+  #condo .eyebrow{color:#9A7642}
+  .condo-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:80px;align-items:start}
+  .condo-photos{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto;gap:18px}
+  .condo-photos figure{position:relative;overflow:hidden;cursor:zoom-in;box-shadow:0 24px 50px rgba(42,37,33,.18)}
+  .condo-photos img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .condo-photos figure:hover img{transform:scale(1.05)}
+  .condo-photos .c1{aspect-ratio:4/3}
+  .condo-photos .c2{grid-row:span 2}
+  .condo-photos .c3{aspect-ratio:4/3}
+  .condo-photos .c4{grid-column:span 2;aspect-ratio:16/8}
+  .condo-copy{position:sticky;top:120px}
+  .condo-copy h2{margin:22px 0 26px}
+  .condo-copy p{color:#5E554C;font-size:1.04rem;margin-bottom:28px}
+  .condo-specs{list-style:none;border-top:1px solid #D9CDB9;margin-bottom:36px}
+  .condo-specs li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #D9CDB9;font-family:var(--serif);font-size:1.25rem}
+  .condo-specs li span{font-family:var(--sans);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:#9A7642;align-self:center;text-align:right}
+  .condo-quote{background:var(--ink);color:var(--bone);padding:34px 34px 30px;position:relative;box-shadow:0 24px 50px rgba(18,16,14,.3)}
+  .condo-quote::before{content:"“";position:absolute;top:-8px;left:26px;font-family:var(--serif);font-size:5rem;color:var(--brass);line-height:1}
+  .condo-quote p{font-family:var(--serif);font-size:1.35rem;line-height:1.4;color:var(--bone);margin:18px 0 18px}
+  .condo-quote b{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-light);font-weight:600}
+  .quote .see{display:inline-block;margin-top:14px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#9A7642;border-bottom:1px solid currentColor;padding-bottom:2px}
+  @media (max-width:1000px){.condo-grid{grid-template-columns:1fr;gap:56px}.condo-copy{position:static;order:-1}}
+  @media (max-width:600px){.condo-photos{grid-template-columns:1fr}.condo-photos .c2{grid-row:auto;aspect-ratio:3/4}.condo-photos .c4{grid-column:auto;aspect-ratio:4/3}}
+
   /* Responsive */
   @media (max-width:1000px){
     .section-head,.about-grid,.com-grid,.contact-grid,.quotes{grid-template-columns:1fr;gap:50px}
@@ -439,6 +466,32 @@
   </div>
 </section>
 
+<section id="condo">
+  <div class="wrap condo-grid">
+    <div class="condo-photos reveal">
+      <figure class="c1"><img src="img/condo-bath.jpg" alt="Condo bathroom with patterned porcelain floor tile, gray vanity and brass fixtures" loading="lazy"></figure>
+      <figure class="c2"><img src="img/condo-shower.jpg" alt="Shower with white wave-pattern wall tile, pebble floor and tiled niche" loading="lazy"></figure>
+      <figure class="c3"><img src="img/condo-vanity.jpg" alt="Condo bathroom vanity with geometric patterned floor tile" loading="lazy"></figure>
+      <figure class="c4"><img src="img/condo-guest.jpg" alt="Guest bathroom with glass shower, wave tile and blue accent strip" loading="lazy"></figure>
+    </div>
+    <div class="condo-copy">
+      <span class="eyebrow reveal">Featured Project</span>
+      <h2 class="reveal d1">The condo <em>remodel.</em></h2>
+      <p class="reveal d2">Marvin handled all of the tile in Danny Vansteenkiste's condo remodel: sculpted wave tile in the showers, pebble shower floors, and a bold patterned floor that ties the whole bathroom together.</p>
+      <ul class="condo-specs reveal d2">
+        <li>Wave wall tile <span>Showers</span></li>
+        <li>Pebble shower floors <span>Showers</span></li>
+        <li>Patterned porcelain <span>Floors</span></li>
+        <li>Recessed niches &amp; accents <span>Details</span></li>
+      </ul>
+      <div class="condo-quote reveal d3">
+        <p>It's hard to find someone who is affordable, communicates and has the skill to really accomplish exactly what you want.</p>
+        <b>Danny Vansteenkiste · Condo Remodel</b>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="light" id="work">
   <div class="wrap">
     <div class="section-head">
@@ -500,7 +553,7 @@
       <article class="quote reveal d1">
         <div class="mark">“</div>
         <blockquote>Marvin did all of the tile work in our condo remodel and I couldn't be happier. It's hard to find someone who is affordable, communicates, and has the skill to really accomplish exactly what you want. <em>I like to call him Magic Marvin.</em></blockquote>
-        <div class="who"><div class="av">DV</div><div><b>Danny Vansteenkiste</b><span>Condo Remodel</span></div><div class="stars">★★★★★</div></div>
+        <div class="who"><div class="av">DV</div><div><b>Danny Vansteenkiste</b><span>Condo Remodel</span><br><a class="see" href="#condo">See his condo</a></div><div class="stars">★★★★★</div></div>
       </article>
     </div>
   </div>
@@ -654,7 +707,7 @@
 
   // Lightbox
   const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
-  document.querySelectorAll('.gallery figure').forEach(f => f.addEventListener('click', () => {
+  document.querySelectorAll('.gallery figure, .condo-photos figure').forEach(f => f.addEventListener('click', () => {
     const img = f.querySelector('img'); lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open');
   }));
   lb.addEventListener('click', () => lb.classList.remove('open'));
