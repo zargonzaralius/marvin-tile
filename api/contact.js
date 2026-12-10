@@ -33,6 +33,16 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Missing or invalid fields' });
   }
 
+  // Up to 4 photos, already resized to JPEG in the visitor's browser.
+  const MAX_PHOTOS = 4, MAX_PHOTO_BYTES = 2.5 * 1024 * 1024;
+  const photos = (Array.isArray(body.photos) ? body.photos : []).slice(0, MAX_PHOTOS)
+    .filter(p => p && typeof p.data === 'string' && /^[A-Za-z0-9+/=]+$/.test(p.data) && p.data.length * 0.75 <= MAX_PHOTO_BYTES)
+    .map((p, i) => ({
+      filename: (clean(p.name, 80).replace(/[^\w.\- ]/g, '').replace(/\.[^.]*$/, '') || `photo-${i + 1}`) + '.jpg',
+      content: p.data,
+    }));
+  lead.photoCount = photos.length;
+
   console.log('New lead', JSON.stringify(lead));
 
   const tasks = [];
@@ -43,6 +53,7 @@ export default async function handler(req, res) {
       `Name: ${lead.firstName} ${lead.lastName}`,
       `Phone: ${lead.phone}`,
       `Wants to start: ${lead.startTime}`,
+      `Photos attached: ${photos.length}`,
       `Heard about Marvin from: ${lead.referral}${lead.referralOther ? ` (${lead.referralOther})` : ''}`,
       '',
       'Project description:',
@@ -56,6 +67,7 @@ export default async function handler(req, res) {
         to: toEmail.split(',').map(s => s.trim()),
         subject: `New tile estimate request: ${lead.firstName} ${lead.lastName}`,
         text,
+        ...(photos.length ? { attachments: photos } : {}),
       }),
     }).then(r => { if (!r.ok) throw new Error(`Resend ${r.status}`); }));
   }

@@ -4,7 +4,7 @@ Website for Marvin Aguilar (aguilartile.com), residential and commercial tile in
 
 - `index.html`: the whole site (static, no build step)
 - `img/`: project photos, web-sized
-- `api/contact.js`: Vercel function that receives the "Request an Estimate" form
+- `api/contact.js`: Vercel function that receives the "Request an Estimate" form and emails it, with up to 4 project photos (resized in the browser) attached
 
 ## Form delivery (Vercel environment variables)
 
