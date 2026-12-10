@@ -184,29 +184,31 @@
   .contact-copy ul{list-style:none;margin-top:44px;display:grid;gap:18px}
   .contact-copy li{display:flex;gap:16px;align-items:center;color:var(--bone);font-size:.95rem}
   .contact-copy li i{width:38px;height:38px;border:1px solid var(--line);display:grid;place-items:center;color:var(--brass);font-style:normal;font-family:var(--serif)}
-  form{background:rgba(27,24,21,.82);backdrop-filter:blur(14px);border:1px solid var(--line);padding:56px 52px}
-  form h3{font-size:2rem;margin-bottom:8px}
-  form .sub{color:var(--muted);font-size:.9rem;margin-bottom:36px}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  form{background:linear-gradient(180deg,#FBF7F0 0%,#F1E8D9 100%);color:var(--text-dark);border-top:5px solid var(--brass);padding:56px 52px;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(212,178,126,.35);position:relative}
+  form::before{content:"Free Estimate";position:absolute;top:-18px;right:40px;background:var(--brass);color:var(--ink);font-size:.66rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;padding:9px 16px}
+  form h3{font-size:2.3rem;margin-bottom:8px;color:var(--ink)}
+  form .sub{color:#6F665C;font-size:.95rem;margin-bottom:36px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:end}
   .field{margin-bottom:26px;position:relative}
-  .field label{display:block;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted-light);margin-bottom:10px}
-  .field label sup{color:var(--brass)}
-  .field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(243,238,230,.25);color:var(--bone);font-family:var(--sans);font-size:1rem;padding:10px 0 12px;outline:none;transition:border-color .3s;border-radius:0}
-  .field select{appearance:none;-webkit-appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8925A' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right center/18px no-repeat}
-  .field select option{background:var(--stone);color:var(--bone)}
+  .field label{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:#5E554C;font-weight:600;margin-bottom:8px}
+  .field label sup{color:#9A7642}
+  .field input,.field select,.field textarea{width:100%;background:#fff;border:1px solid #DCD0BD;color:var(--ink);font-family:var(--sans);font-size:1rem;padding:13px 14px;outline:none;transition:border-color .3s,box-shadow .3s;border-radius:2px}
+  .field select{appearance:none;-webkit-appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8925A' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") #fff right 12px center/18px no-repeat;padding-right:40px}
+  .field select option{background:#fff;color:var(--ink)}
   .field textarea{resize:vertical;min-height:110px}
-  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brass)}
-  .field input::placeholder,.field textarea::placeholder{color:#6B635A}
-  .field .err{display:none;color:#E0A07A;font-size:.75rem;margin-top:6px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(184,146,90,.22)}
+  .field input::placeholder,.field textarea::placeholder{color:#A39A8E}
+  .field .err{display:none;color:#B4432B;font-size:.75rem;margin-top:6px}
   .field.invalid .err{display:block}
-  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#E0A07A}
-  form .btn{width:100%;justify-content:center;margin-top:10px}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#B4432B}
+  form .btn{width:100%;justify-content:center;margin-top:10px;background:var(--ink);border-color:var(--ink);color:var(--brass-light);padding:20px 30px;font-size:.82rem}
+  form .btn:hover{background:var(--brass);border-color:var(--brass);color:var(--ink)}
   form .btn[disabled]{opacity:.6;pointer-events:none}
-  .form-note{font-size:.75rem;color:var(--muted);margin-top:18px;text-align:center}
+  .form-note{font-size:.75rem;color:#7A7166;margin-top:18px;text-align:center}
   .success{display:none;text-align:center;padding:40px 0}
-  .success .ring{width:72px;height:72px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;margin:0 auto 26px;color:var(--brass-light);font-size:1.6rem}
+  .success .ring{width:72px;height:72px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;margin:0 auto 26px;color:#9A7642;font-size:1.6rem}
   .success h3{font-size:2.2rem;margin-bottom:12px}
-  .success p{color:var(--muted-light)}
+  .success p{color:#5E554C}
   form.sent .fields{display:none}
   form.sent .success{display:block}
 
@@ -253,7 +255,8 @@
     .gallery{columns:1}
     .row{grid-template-columns:1fr;gap:0}
     #referralOtherWrap[style*=hidden]{display:none}
-    form{padding:40px 26px}
+    form{padding:44px 24px}
+    form::before{right:20px}
     .quote{padding:48px 30px}
     .quote blockquote{font-size:1.3rem}
     .process{grid-template-columns:1fr}
@@ -540,7 +543,7 @@
         <div class="field"><label for="description">Describe your project <sup>*</sup></label><textarea id="description" name="description" placeholder="e.g. Master bathroom remodel, walk-in shower and floor, about 120 sq ft. Tile is already picked out." required></textarea><div class="err">Please tell Marvin a little about your project.</div></div>
         <input type="text" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <button class="btn" type="submit" id="submitBtn">Send to Marvin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <p class="form-note" id="formErr" style="display:none;color:#E0A07A">Something went wrong sending your request. Please try again in a moment.</p>
+        <p class="form-note" id="formErr" style="display:none;color:#B4432B">Something went wrong sending your request. Please try again in a moment.</p>
         <p class="form-note">Your information goes straight to Marvin and is never shared.</p>
       </div>
       <div class="success" role="status" aria-live="polite">
