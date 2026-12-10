@@ -1,0 +1,6 @@
+{
+  "name": "marvin-tile",
+  "private": true,
+  "type": "module",
+  "description": "Marvin Aguilar Tile — static site with a Vercel function for the estimate form"
+}

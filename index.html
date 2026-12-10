@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marvin Aguilar Tile — Custom Tile Installation in Utah &amp; Idaho</title>
+<meta name="description" content="Marvin Aguilar has set tile for over 10 years in homes, schools, restaurants and offices across Utah and Idaho. See the before and afters and request an estimate.">
+<meta property="og:title" content="Marvin Aguilar Tile — Utah &amp; Idaho">
+<meta property="og:description" content="Residential and commercial tile installation. 10+ years of precise, beautiful work.">
+<meta property="og:image" content="img/master-tub.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12100E; --stone:#1B1815; --stone-2:#24201C; --line:rgba(243,238,230,.12);
+    --bone:#F3EEE6; --bone-2:#E9E2D6; --text-dark:#2A2521; --muted:#8C8379; --muted-light:#B5ACA0;
+    --brass:#B8925A; --brass-light:#D4B27E;
+    --serif:"Cormorant Garamond", Georgia, serif; --sans:"Manrope", system-ui, sans-serif;
+    --max:1240px; --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--bone);font-family:var(--sans);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  .eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--brass);font-weight:500;display:inline-flex;align-items:center;gap:14px}
+  .eyebrow::before{content:"";width:36px;height:1px;background:currentColor}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+  h2{font-size:clamp(2.4rem,5vw,4rem)}
+  h2 em,h1 em{font-style:italic;color:var(--brass-light)}
+  .light h2 em{color:var(--brass)}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:17px 30px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;border:1px solid var(--brass);background:var(--brass);color:var(--ink);transition:all .35s var(--ease);cursor:pointer;font-family:var(--sans)}
+  .btn:hover{background:transparent;color:var(--brass-light)}
+  .btn.ghost{background:transparent;color:var(--bone);border-color:rgba(243,238,230,.4)}
+  .btn.ghost:hover{border-color:var(--brass);color:var(--brass-light)}
+  .btn svg{width:16px;height:16px}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+  /* Nav */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,padding .4s,border-color .4s;padding:26px 0;border-bottom:1px solid transparent}
+  nav.scrolled{background:rgba(18,16,14,.92);backdrop-filter:blur(12px);padding:16px 0;border-color:var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .logo{display:flex;flex-direction:column;line-height:1}
+  .logo b{font-family:var(--serif);font-weight:500;font-size:1.6rem;letter-spacing:.01em}
+  .logo span{font-size:.6rem;letter-spacing:.42em;text-transform:uppercase;color:var(--brass);margin-top:6px}
+  .nav-links{display:flex;gap:38px;align-items:center}
+  .nav-links a{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-light);transition:color .3s}
+  .nav-links a:hover{color:var(--bone)}
+  .nav-links .btn{padding:12px 22px;color:var(--ink)}
+  .nav-links .btn:hover{color:var(--brass-light)}
+  .menu-btn{display:none;background:none;border:0;color:var(--bone);cursor:pointer}
+
+  /* Hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%;transform:scale(1.08);animation:heroZoom 14s var(--ease) forwards}
+  @keyframes heroZoom{to{transform:scale(1)}}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,16,14,.92) 0%,rgba(18,16,14,.65) 45%,rgba(18,16,14,.2) 100%),linear-gradient(0deg,rgba(18,16,14,.95) 0%,transparent 45%)}
+  .hero-content{position:relative;z-index:2;width:100%;padding:180px 0 64px}
+  .hero h1{font-size:clamp(3.2rem,8vw,7rem);max-width:12ch;margin:28px 0 30px}
+  .hero p.lead{max-width:520px;font-size:1.08rem;color:var(--muted-light);font-weight:300}
+  .hero-cta{display:flex;gap:16px;margin-top:42px;flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:90px;border-top:1px solid var(--line)}
+  .stat{padding:28px 24px 0 0}
+  .stat + .stat{padding-left:28px;border-left:1px solid var(--line)}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:1;color:var(--bone)}
+  .stat span{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+
+  /* Sections */
+  section{padding:140px 0;position:relative}
+  .light{background:var(--bone);color:var(--text-dark)}
+  .light .eyebrow{color:#9A7642}
+  .section-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:80px}
+  .section-head p{color:var(--muted);font-size:1.02rem;max-width:480px;justify-self:end}
+  .light .section-head p{color:#6F665C}
+  .section-head h2{margin-top:22px}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:100px;align-items:center}
+  .about-img{position:relative}
+  .about-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .about-img .frame{position:absolute;inset:28px -28px -28px 28px;border:1px solid #C9AE84;z-index:-1}
+  .about-img .tag{position:absolute;left:-28px;bottom:44px;background:var(--ink);color:var(--bone);padding:22px 26px;max-width:230px}
+  .about-img .tag b{font-family:var(--serif);font-size:2.6rem;font-weight:400;display:block;line-height:1;color:var(--brass-light)}
+  .about-img .tag span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-light)}
+  .about-copy h2{margin:22px 0 32px}
+  .about-copy p{color:#5E554C;margin-bottom:20px;font-size:1.04rem}
+  .signature{font-family:var(--serif);font-style:italic;font-size:1.9rem;color:#9A7642;margin-top:30px}
+
+  /* Services */
+  .services{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+  .svc{background:var(--stone);padding:56px 52px;position:relative;overflow:hidden;transition:background .5s}
+  .svc:hover{background:var(--stone-2)}
+  .svc .num{font-family:var(--serif);font-style:italic;color:var(--brass);font-size:1.1rem}
+  .svc h3{font-size:2.3rem;margin:18px 0 18px}
+  .svc p{color:var(--muted-light);font-weight:300;max-width:440px}
+  .svc ul{list-style:none;margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+  .svc li{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);padding:9px 14px;color:var(--bone)}
+
+  /* Before / After */
+  #transformations{background:var(--stone)}
+  .ba-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:28px}
+  .ba-card{grid-column:span 2}
+  .ba-card.wide{grid-column:span 3}
+  .ba{position:relative;overflow:hidden;aspect-ratio:3/4;user-select:none;-webkit-user-select:none;background:#000;cursor:ew-resize;touch-action:pan-y}
+  .ba-card.wide .ba{aspect-ratio:4/3}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .ba .before{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+  .ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--bone);transform:translateX(-1px);pointer-events:none;box-shadow:0 0 18px rgba(0,0,0,.35)}
+  .ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:54px;height:54px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(18,16,14,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3EEE6' stroke-width='1.6'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;border:1px solid rgba(243,238,230,.85);backdrop-filter:blur(6px)}
+  .ba .lbl{position:absolute;top:18px;font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;padding:7px 12px;background:rgba(18,16,14,.6);backdrop-filter:blur(6px);pointer-events:none}
+  .ba .lbl.b{left:18px}.ba .lbl.a{right:18px;color:var(--brass-light)}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .ba-meta{display:flex;justify-content:space-between;align-items:baseline;padding-top:20px;border-top:1px solid var(--line);margin-top:18px;gap:16px}
+  .ba-meta h3{font-size:1.6rem}
+  .ba-meta span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .ba-hint{text-align:center;color:var(--muted);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;margin-top:60px}
+
+  /* Gallery */
+  .gallery{columns:3;column-gap:22px}
+  .gallery figure{break-inside:avoid;margin-bottom:22px;position:relative;overflow:hidden;cursor:zoom-in}
+  .gallery img{width:100%;transition:transform 1.2s var(--ease)}
+  .gallery figure:hover img{transform:scale(1.05)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 18px;background:linear-gradient(0deg,rgba(18,16,14,.85),transparent);color:var(--bone);font-family:var(--serif);font-size:1.3rem;opacity:0;transform:translateY(10px);transition:all .5s var(--ease)}
+  .gallery figcaption small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--brass-light)}
+  .gallery figure:hover figcaption{opacity:1;transform:none}
+
+  /* Commercial band */
+  .commercial{background:var(--ink);padding:140px 0}
+  .com-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:90px;align-items:center}
+  .com-imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .com-imgs img{aspect-ratio:3/4.4;object-fit:cover;width:100%}
+  .com-imgs img:nth-child(2){transform:translateY(48px)}
+  .com-copy h2{margin:22px 0 28px}
+  .com-copy p{color:var(--muted-light);font-weight:300;margin-bottom:34px}
+  .sectors{display:grid;gap:0;border-top:1px solid var(--line)}
+  .sectors div{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:1.5rem}
+  .sectors div span{font-family:var(--sans);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);align-self:center}
+
+  /* Testimonials */
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .quote{background:#FBF8F3;padding:64px 56px;position:relative;border:1px solid #E2D9CB}
+  .quote .mark{font-family:var(--serif);font-size:7rem;line-height:.6;color:#C9AE84;height:46px}
+  .quote blockquote{font-family:var(--serif);font-size:1.55rem;line-height:1.4;color:var(--text-dark);margin:12px 0 40px}
+  .quote blockquote em{color:#9A7642}
+  .quote .who{display:flex;align-items:center;gap:16px;border-top:1px solid #E2D9CB;padding-top:24px}
+  .quote .who .av{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--brass-light);display:grid;place-items:center;font-family:var(--serif);font-size:1.2rem}
+  .quote .who b{display:block;font-weight:600;font-size:.95rem}
+  .quote .who span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .stars{color:#B8925A;letter-spacing:4px;font-size:.9rem;margin-left:auto}
+
+  /* Process */
+  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+  .step{padding:40px 32px 0 0}
+  .step + .step{padding-left:32px;border-left:1px solid var(--line)}
+  .step .n{font-family:var(--serif);font-size:3.2rem;color:var(--brass);font-style:italic;line-height:1}
+  .step h3{font-size:1.6rem;margin:18px 0 12px}
+  .step p{color:var(--muted-light);font-weight:300;font-size:.95rem}
+
+  /* Contact */
+  .contact{position:relative;padding:150px 0;overflow:hidden}
+  .contact-bg{position:absolute;inset:0}
+  .contact-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2)}
+  .contact-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,16,14,.96) 0%,rgba(18,16,14,.88) 50%,rgba(18,16,14,.75) 100%)}
+  .contact-grid{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:90px;align-items:start}
+  .contact-copy h2{margin:22px 0 28px}
+  .contact-copy p{color:var(--muted-light);font-weight:300;max-width:420px}
+  .contact-copy ul{list-style:none;margin-top:44px;display:grid;gap:18px}
+  .contact-copy li{display:flex;gap:16px;align-items:center;color:var(--bone);font-size:.95rem}
+  .contact-copy li i{width:38px;height:38px;border:1px solid var(--line);display:grid;place-items:center;color:var(--brass);font-style:normal;font-family:var(--serif)}
+  form{background:rgba(27,24,21,.82);backdrop-filter:blur(14px);border:1px solid var(--line);padding:56px 52px}
+  form h3{font-size:2rem;margin-bottom:8px}
+  form .sub{color:var(--muted);font-size:.9rem;margin-bottom:36px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .field{margin-bottom:26px;position:relative}
+  .field label{display:block;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted-light);margin-bottom:10px}
+  .field label sup{color:var(--brass)}
+  .field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(243,238,230,.25);color:var(--bone);font-family:var(--sans);font-size:1rem;padding:10px 0 12px;outline:none;transition:border-color .3s;border-radius:0}
+  .field select{appearance:none;-webkit-appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8925A' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right center/18px no-repeat}
+  .field select option{background:var(--stone);color:var(--bone)}
+  .field textarea{resize:vertical;min-height:110px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brass)}
+  .field input::placeholder,.field textarea::placeholder{color:#6B635A}
+  .field .err{display:none;color:#E0A07A;font-size:.75rem;margin-top:6px}
+  .field.invalid .err{display:block}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#E0A07A}
+  form .btn{width:100%;justify-content:center;margin-top:10px}
+  form .btn[disabled]{opacity:.6;pointer-events:none}
+  .form-note{font-size:.75rem;color:var(--muted);margin-top:18px;text-align:center}
+  .success{display:none;text-align:center;padding:40px 0}
+  .success .ring{width:72px;height:72px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;margin:0 auto 26px;color:var(--brass-light);font-size:1.6rem}
+  .success h3{font-size:2.2rem;margin-bottom:12px}
+  .success p{color:var(--muted-light)}
+  form.sent .fields{display:none}
+  form.sent .success{display:block}
+
+  footer{background:#0C0B0A;padding:70px 0 40px;border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .foot p{color:var(--muted);font-size:.8rem}
+  .foot nav{position:static;padding:0;border:0;background:none}
+  .foot-links{display:flex;gap:28px}
+  .foot-links a{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-light)}
+  .foot-links a:hover{color:var(--brass-light)}
+  .legal{margin-top:50px;padding-top:26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#5F574F;font-size:.72rem;letter-spacing:.08em;flex-wrap:wrap;gap:10px}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(12,11,10,.96);display:none;align-items:center;justify-content:center;padding:40px;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:88vh;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .lb button{position:absolute;top:24px;right:28px;background:none;border:0;color:var(--bone);font-size:2rem;cursor:pointer;font-family:var(--serif)}
+
+  /* Responsive */
+  @media (max-width:1000px){
+    .section-head,.about-grid,.com-grid,.contact-grid,.quotes{grid-template-columns:1fr;gap:50px}
+    .section-head p{justify-self:start}
+    .ba-grid{grid-template-columns:1fr 1fr}
+    .ba-card,.ba-card.wide{grid-column:span 1}
+    .ba-card.wide .ba{aspect-ratio:3/4}
+    .gallery{columns:2}
+    .process{grid-template-columns:1fr 1fr}
+    .step:nth-child(3){padding-left:0;border-left:0}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){padding-left:0;border-left:0}
+    .about-img{max-width:560px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 22px}
+    section,.commercial,.contact{padding:96px 0}
+    .nav-links{position:fixed;inset:0;background:var(--ink);flex-direction:column;justify-content:center;gap:34px;transform:translateX(100%);transition:transform .5s var(--ease)}
+    .nav-links.open{transform:none}
+    .nav-links a{font-size:.9rem}
+    .menu-btn{display:block;z-index:60;position:relative}
+    .services{grid-template-columns:1fr}
+    .svc{padding:44px 30px}
+    .ba-grid{grid-template-columns:1fr;gap:56px}
+    .ba-card.wide .ba{aspect-ratio:4/3}
+    .gallery{columns:1}
+    .row{grid-template-columns:1fr;gap:0}
+    #referralOtherWrap[style*=hidden]{display:none}
+    form{padding:40px 26px}
+    .quote{padding:48px 30px}
+    .quote blockquote{font-size:1.3rem}
+    .process{grid-template-columns:1fr}
+    .step,.step + .step{padding:32px 0 0;border-left:0}
+    .about-img .tag{left:0}
+    .about-img .frame{inset:18px -12px -18px 18px}
+    .com-imgs img:nth-child(2){transform:translateY(24px)}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><b>Marvin Aguilar</b><span>Tile · Utah &amp; Idaho</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#transformations">Before &amp; After</a>
+      <a href="#work">Work</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact" class="btn">Request an Estimate</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"><img src="img/master-tub.jpg" alt="Marble-tiled master bathroom with freestanding tub and glass shower, tiled by Marvin Aguilar"></div>
+  <div class="wrap hero-content">
+    <span class="eyebrow reveal">Custom Tile Installation · Utah &amp; Idaho</span>
+    <h1 class="reveal d1">Tile work, <em>set to last a lifetime.</em></h1>
+    <p class="lead reveal d2">For more than ten years, Marvin Aguilar has set tile in homes, schools, restaurants and offices across Utah and Idaho. Precise layouts, clean lines, and a finish that looks even better than you imagined.</p>
+    <div class="hero-cta reveal d3">
+      <a href="#contact" class="btn">Start Your Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#transformations" class="btn ghost">See the Transformations</a>
+    </div>
+    <div class="stats reveal d3">
+      <div class="stat"><b>10+</b><span>Years setting tile</span></div>
+      <div class="stat"><b>2</b><span>States · Utah &amp; Idaho</span></div>
+      <div class="stat"><b>Res.</b><span>Baths, showers &amp; floors</span></div>
+      <div class="stat"><b>Com.</b><span>Schools, restaurants, offices</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="light" id="about">
+  <div class="wrap about-grid">
+    <div class="about-img reveal">
+      <div class="frame"></div>
+      <img src="img/master-vanity.jpg" alt="Double vanity with gold vessel sinks and marble-look tile floor and walls" loading="lazy">
+      <div class="tag"><b>10+</b><span>Years of residential &amp; commercial tile</span></div>
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow reveal">The Craftsman</span>
+      <h2 class="reveal d1">Every line straight. <em>Every joint intentional.</em></h2>
+      <p class="reveal d2">Marvin Aguilar has spent over a decade mastering the details that separate good tile from great tile: flat substrates, waterproofing done right, veining that flows from wall to floor, and cuts so clean you never notice them.</p>
+      <p class="reveal d2">From a primary-suite remodel to a school restroom that has to stand up to thousands of students, he brings the same care to every square foot. He communicates clearly, works quickly, and keeps the price fair.</p>
+      <p class="signature reveal d3">— Marvin Aguilar</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow reveal">What Marvin Does</span>
+        <h2 class="reveal d1">Residential &amp; <em>commercial</em> tile.</h2>
+      </div>
+      <p class="reveal d2">Whether it's the bathroom you've been dreaming about or a commercial space that needs to be durable, code-ready and on schedule, Marvin handles the tile from prep to final grout line.</p>
+    </div>
+    <div class="services">
+      <div class="svc reveal">
+        <span class="num">01 — Residential</span>
+        <h3>Homes &amp; Remodels</h3>
+        <p>Master bathrooms, walk-in showers, condo remodels and full-home flooring, laid out to make the most of every tile and every inch.</p>
+        <ul><li>Master Baths</li><li>Walk-in Showers</li><li>Tub Surrounds</li><li>Floors</li><li>Backsplashes</li></ul>
+      </div>
+      <div class="svc reveal d1">
+        <span class="num">02 — Commercial</span>
+        <h3>Schools, Restaurants &amp; Offices</h3>
+        <p>High-traffic restrooms, kitchens and common areas built to take daily wear and still look sharp years from now.</p>
+        <ul><li>Schools</li><li>Restaurants</li><li>Offices</li><li>Restrooms</li><li>Large-Format Tile</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="transformations">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow reveal">Before &amp; After</span>
+        <h2 class="reveal d1">From bare walls <em>to finished.</em></h2>
+      </div>
+      <p class="reveal d2">Drag the handle across each photo to see where the project started and how it turned out. Every photo is a real job, finished by Marvin.</p>
+    </div>
+
+    <div class="ba-grid">
+      <div class="ba-card reveal">
+        <div class="ba" style="--pos:50%">
+          <img src="img/master-after.jpg" alt="Finished master bathroom with marble tile, chandelier and freestanding tub" loading="lazy">
+          <img class="before" src="img/master-before.jpg" alt="Master bathroom before tile, with bare subfloor" loading="lazy">
+          <div class="handle"></div><span class="lbl b">Before</span><span class="lbl a">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Before and after slider: master suite">
+        </div>
+        <div class="ba-meta"><h3>The Master Suite</h3><span>Residential · Utah</span></div>
+      </div>
+      <div class="ba-card reveal d1">
+        <div class="ba" style="--pos:50%">
+          <img src="img/shower-after.jpg" alt="Finished walk-in shower with large-format marble-look tile" loading="lazy">
+          <img class="before" src="img/shower-before.jpg" alt="Shower area before tile with backer board installed" loading="lazy">
+          <div class="handle"></div><span class="lbl b">Before</span><span class="lbl a">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Before and after slider: walk-in shower">
+        </div>
+        <div class="ba-meta"><h3>Walk-in Shower</h3><span>Residential · Utah</span></div>
+      </div>
+      <div class="ba-card reveal d2">
+        <div class="ba" style="--pos:50%">
+          <img src="img/step-after.jpg" alt="Finished tiled step entry into bathroom" loading="lazy">
+          <img class="before" src="img/step-before.jpg" alt="Step entry framed before tile" loading="lazy">
+          <div class="handle"></div><span class="lbl b">Before</span><span class="lbl a">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Before and after slider: tiled step entry">
+        </div>
+        <div class="ba-meta"><h3>Tiled Step Entry</h3><span>Residential · Utah</span></div>
+      </div>
+      <div class="ba-card wide reveal">
+        <div class="ba" style="--pos:50%">
+          <img src="img/beach-shower-after.jpg" alt="Modern bathroom with charcoal and wood-look tile shower and freestanding tub" loading="lazy">
+          <img class="before" src="img/beach-shower-before.jpg" alt="Dated mosaic tile tub and shower before remodel" loading="lazy">
+          <div class="handle"></div><span class="lbl b">Before</span><span class="lbl a">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Before and after slider: beach estate shower">
+        </div>
+        <div class="ba-meta"><h3>Beach Estate Shower &amp; Tub</h3><span>Residential · Hauʻula, HI</span></div>
+      </div>
+      <div class="ba-card wide reveal d1">
+        <div class="ba" style="--pos:50%">
+          <img src="img/beach-vanity-after.jpg" alt="Updated vanity area with charcoal tile wall and quartz counters" loading="lazy">
+          <img class="before" src="img/beach-vanity-before.jpg" alt="Vanity area before remodel" loading="lazy">
+          <div class="handle"></div><span class="lbl b">Before</span><span class="lbl a">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Before and after slider: beach estate vanity">
+        </div>
+        <div class="ba-meta"><h3>Beach Estate Vanity Wall</h3><span>Residential · Hauʻula, HI</span></div>
+      </div>
+    </div>
+    <p class="ba-hint">← Drag to compare →</p>
+  </div>
+</section>
+
+<section class="light" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow reveal">Finished Work</span>
+        <h2 class="reveal d1">The details <em>speak for themselves.</em></h2>
+      </div>
+      <p class="reveal d2">A closer look at recent residential and commercial projects. Click any photo to view it full size.</p>
+    </div>
+    <div class="gallery">
+      <figure class="reveal"><img src="img/master-door.jpg" alt="Book-matched marble tile with glass shower and freestanding tub" loading="lazy"><figcaption><small>Residential</small>Master Suite</figcaption></figure>
+      <figure class="reveal d1"><img src="img/beach-shower-after.jpg" alt="Wood-look tile shower with charcoal walls" loading="lazy"><figcaption><small>Residential</small>Wood-Look Shower</figcaption></figure>
+      <figure class="reveal d2"><img src="img/commercial-gray.jpg" alt="Commercial restroom with large-format gray tile and charcoal accent band" loading="lazy"><figcaption><small>Commercial</small>Restroom, Accent Band</figcaption></figure>
+      <figure class="reveal"><img src="img/master-progress.jpg" alt="Marble-look tile walls and floor in progress" loading="lazy"><figcaption><small>In Progress</small>Floor-to-Wall Veining</figcaption></figure>
+      <figure class="reveal d1"><img src="img/commercial-yellow.jpg" alt="Commercial restroom with yellow subway tile and mosaic floor" loading="lazy"><figcaption><small>Commercial</small>Restroom, Color Accent</figcaption></figure>
+      <figure class="reveal d2"><img src="img/shower-after.jpg" alt="Large-format marble-look walk-in shower" loading="lazy"><figcaption><small>Residential</small>Walk-in Shower</figcaption></figure>
+      <figure class="reveal"><img src="img/beach-vanity-after.jpg" alt="Charcoal tile vanity wall" loading="lazy"><figcaption><small>Residential</small>Vanity Wall</figcaption></figure>
+      <figure class="reveal d1"><img src="img/commercial-green.jpg" alt="Commercial restroom with green tile and mosaic floor" loading="lazy"><figcaption><small>Commercial</small>Restroom, Mosaic Floor</figcaption></figure>
+      <figure class="reveal d2"><img src="img/master-tub.jpg" alt="Marble master bath with freestanding tub" loading="lazy"><figcaption><small>Residential</small>Master Bath</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="commercial">
+  <div class="wrap com-grid">
+    <div class="com-copy">
+      <span class="eyebrow reveal">Commercial</span>
+      <h2 class="reveal d1">Built for <em>heavy traffic.</em></h2>
+      <p class="reveal d2">Commercial tile has to work hard. Marvin has tiled restrooms and common areas for schools, restaurants and offices: durable materials, clean color work, and installs that stay on schedule.</p>
+      <div class="sectors reveal d3">
+        <div>Schools <span>Restrooms &amp; halls</span></div>
+        <div>Restaurants <span>Kitchens &amp; dining</span></div>
+        <div>Offices <span>Lobbies &amp; restrooms</span></div>
+      </div>
+    </div>
+    <div class="com-imgs reveal d1">
+      <img src="img/commercial-gray.jpg" alt="Commercial restroom tile" loading="lazy">
+      <img src="img/commercial-yellow.jpg" alt="Commercial restroom with yellow tile" loading="lazy">
+      <img src="img/commercial-green.jpg" alt="Commercial restroom with green tile" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<section class="light" id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow reveal">Kind Words</span>
+        <h2 class="reveal d1">They call him <em>“Magic Marvin.”</em></h2>
+      </div>
+      <p class="reveal d2">Word of mouth has built Marvin's business. Here's what a couple of recent clients had to say.</p>
+    </div>
+    <div class="quotes">
+      <article class="quote reveal">
+        <div class="mark">“</div>
+        <blockquote>We hired Marvin to do all of the tile work for our master bathroom. <em>He was a magician.</em> We actually forgot to order enough tile, and he was able to make it work with almost no extra material and made it all fit together. He's professional, quick and affordable. His work is top of the line. Our bathroom came out even better than we imagined. We can't wait to use him again.</blockquote>
+        <div class="who"><div class="av">KK</div><div><b>Kyle Kirschbaum</b><span>Master Bathroom</span></div><div class="stars">★★★★★</div></div>
+      </article>
+      <article class="quote reveal d1">
+        <div class="mark">“</div>
+        <blockquote>Marvin did all of the tile work in our condo remodel and I couldn't be happier. It's hard to find someone who is affordable, communicates, and has the skill to really accomplish exactly what you want. <em>I like to call him Magic Marvin.</em></blockquote>
+        <div class="who"><div class="av">DV</div><div><b>Danny Vansteenkiste</b><span>Condo Remodel</span></div><div class="stars">★★★★★</div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow reveal">How It Works</span>
+        <h2 class="reveal d1">Simple, clear, <em>on schedule.</em></h2>
+      </div>
+      <p class="reveal d2">No surprises. Marvin walks you through the plan before a single tile goes down.</p>
+    </div>
+    <div class="process">
+      <div class="step reveal"><div class="n">i.</div><h3>Reach Out</h3><p>Tell Marvin about your project and when you'd like to start. He'll get back to you quickly.</p></div>
+      <div class="step reveal d1"><div class="n">ii.</div><h3>Walkthrough &amp; Quote</h3><p>He looks at the space, talks through tile and layout, and gives you a fair, clear price.</p></div>
+      <div class="step reveal d2"><div class="n">iii.</div><h3>Prep &amp; Layout</h3><p>Flat substrates, proper waterproofing and a planned layout, so the finished work lasts.</p></div>
+      <div class="step reveal d3"><div class="n">iv.</div><h3>Set &amp; Finish</h3><p>Tile set, grouted, sealed and cleaned up, ready for you to enjoy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-bg"><img src="img/master-door.jpg" alt="" loading="lazy"></div>
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <span class="eyebrow reveal">Start Your Project</span>
+      <h2 class="reveal d1">Let's build something <em>beautiful.</em></h2>
+      <p class="reveal d2">Share a few details about your project and Marvin will reach out to set up a walkthrough and estimate.</p>
+      <ul class="reveal d3">
+        <li><i>✦</i>Residential &amp; commercial projects</li>
+        <li><i>✦</i>Serving Utah &amp; Idaho</li>
+        <li><i>✦</i>10+ years of experience</li>
+      </ul>
+    </div>
+
+    <form id="leadForm" novalidate class="reveal d1">
+      <div class="fields">
+        <h3>Request an Estimate</h3>
+        <p class="sub">It only takes a minute.</p>
+        <div class="row">
+          <div class="field"><label for="firstName">First Name <sup>*</sup></label><input id="firstName" name="firstName" autocomplete="given-name" required><div class="err">Please enter your first name.</div></div>
+          <div class="field"><label for="lastName">Last Name <sup>*</sup></label><input id="lastName" name="lastName" autocomplete="family-name" required><div class="err">Please enter your last name.</div></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="phone">Phone <sup>*</sup></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(801) 555-0123" required><div class="err">Please enter a valid phone number.</div></div>
+          <div class="field"><label for="startTime">When do you want to start? <sup>*</sup></label>
+            <select id="startTime" name="startTime" required>
+              <option value="" disabled selected>Select a timeframe</option>
+              <option>As soon as possible</option>
+              <option>Within the next month</option>
+              <option>In 1–3 months</option>
+              <option>In 3–6 months</option>
+              <option>6+ months out / just planning</option>
+            </select><div class="err">Please choose a timeframe.</div></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="referral">How did you hear about us? <sup>*</sup></label>
+            <select id="referral" name="referral" required>
+              <option value="" disabled selected>Select one</option>
+              <option>Social Media</option>
+              <option>A Friend</option>
+              <option>Google Search</option>
+              <option>Other</option>
+            </select><div class="err">Please let us know how you found Marvin.</div></div>
+          <div class="field" id="referralOtherWrap" style="visibility:hidden"><label for="referralOther">Please specify</label><input id="referralOther" name="referralOther" placeholder="e.g. Saw a job site sign"></div>
+        </div>
+        <div class="field"><label for="description">Describe your project <sup>*</sup></label><textarea id="description" name="description" placeholder="e.g. Master bathroom remodel, walk-in shower and floor, about 120 sq ft. Tile is already picked out." required></textarea><div class="err">Please tell Marvin a little about your project.</div></div>
+        <input type="text" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <button class="btn" type="submit" id="submitBtn">Send to Marvin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="form-note" id="formErr" style="display:none;color:#E0A07A">Something went wrong sending your request. Please try again in a moment.</p>
+        <p class="form-note">Your information goes straight to Marvin and is never shared.</p>
+      </div>
+      <div class="success" role="status" aria-live="polite">
+        <div class="ring">✓</div>
+        <h3>Thank you, <span id="thanksName"></span>.</h3>
+        <p>Marvin has your project details and will be in touch soon.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="logo"><b>Marvin Aguilar</b><span>Tile · Utah &amp; Idaho</span></a>
+      <div class="foot-links">
+        <a href="#transformations">Before &amp; After</a><a href="#work">Work</a><a href="#testimonials">Reviews</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> Marvin Aguilar Tile. All rights reserved.</span><span>Residential &amp; Commercial Tile · Utah · Idaho</span></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" aria-hidden="true"><button aria-label="Close">×</button><img alt=""></div>
+
+<script>
+  // Where form submissions go. On Vercel this is the /api/contact function in this repo.
+  const FORM_ENDPOINT = "/api/contact";
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Nav
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const links = document.getElementById('navLinks');
+  document.getElementById('menuBtn').addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Before / after sliders
+  document.querySelectorAll('.ba').forEach(ba => {
+    const input = ba.querySelector('input');
+    const set = v => ba.style.setProperty('--pos', v + '%');
+    input.addEventListener('input', e => set(e.target.value));
+    let dragging = false;
+    const fromEvent = e => {
+      const r = ba.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      const v = Math.max(0, Math.min(100, x / r.width * 100));
+      input.value = v; set(v);
+    };
+    ba.addEventListener('pointerdown', e => { dragging = true; fromEvent(e); });
+    window.addEventListener('pointermove', e => { if (dragging) fromEvent(e); });
+    window.addEventListener('pointerup', () => dragging = false);
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.gallery figure').forEach(f => f.addEventListener('click', () => {
+    const img = f.querySelector('img'); lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open');
+  }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  // Form
+  const form = document.getElementById('leadForm');
+  const btn = document.getElementById('submitBtn');
+  const validators = {
+    firstName: v => v.trim().length > 0,
+    lastName: v => v.trim().length > 0,
+    phone: v => v.replace(/\D/g,'').length >= 10,
+    startTime: v => v !== '',
+    referral: v => v !== '',
+    description: v => v.trim().length > 4,
+  };
+  const validate = () => {
+    let ok = true;
+    for (const [name, fn] of Object.entries(validators)) {
+      const el = form.elements[name]; const good = fn(el.value);
+      el.closest('.field').classList.toggle('invalid', !good); if (!good) ok = false;
+    }
+    return ok;
+  };
+  Object.keys(validators).forEach(n => form.elements[n].addEventListener('input', () => form.elements[n].closest('.field').classList.remove('invalid')));
+
+  const refSel = form.elements.referral, refOther = document.getElementById('referralOtherWrap');
+  refSel.addEventListener('change', () => { refOther.style.visibility = refSel.value === 'Other' ? 'visible' : 'hidden'; if (refSel.value === 'Other') form.elements.referralOther.focus(); });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validate()) { form.querySelector('.invalid input, .invalid select, .invalid textarea')?.focus(); return; }
+    const data = Object.fromEntries(new FormData(form).entries());
+    document.getElementById('formErr').style.display='none'; btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
+    try {
+      const res = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
+      if (!res.ok) throw new Error('Request failed');
+      document.getElementById('thanksName').textContent = data.firstName.trim();
+      form.classList.add('sent');
+    } catch (err) {
+      btn.disabled = false; btn.firstChild.textContent = 'Send to Marvin ';
+      document.getElementById('formErr').style.display='block';
+    }
+  });
+</script>
+</body>
+</html>
